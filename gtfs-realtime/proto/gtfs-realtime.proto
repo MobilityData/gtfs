@@ -97,6 +97,10 @@ message FeedEntity {
   // The actual GTFS entities (e.g. stations, routes, trips) referenced by the
   // feed must be specified by explicit selectors (see EntitySelector below for
   // more info).
+  // Ordering requirement for dynamic routes:
+  // Any FeedEntity containing a `route` must appear earlier in the FeedMessage
+  // `entity` list than any entity that references its `route_id`, allowing
+  // consumers to resolve the route in a single pass.
   required string id = 1;
 
   // Whether this entity is to be deleted. Relevant only for incremental
@@ -424,10 +428,6 @@ message TripUpdate {
     // Specifies the name for this trip when it differs from the original.
     // NOTE: This field is still experimental, and subject to change. It may be formally adopted in the future.
     optional string trip_short_name = 6;
-
-    // Specify the route associated with the trip, if the route has been added dynamically. The associated `Route` message should be included in the same feed.
-    // Optional if schedule_relationship is NEW, forbidden otherwise. 
-    optional string route_id = 7;
 
     // The extensions namespace allows 3rd-party developers to extend the
     // GTFS Realtime Specification in order to add and evaluate new features
@@ -810,9 +810,9 @@ message TripDescriptor {
   // identifies the new duplicate trip and must contain the value for the corresponding TripUpdate.TripProperties.trip_id.
   optional string trip_id = 1;
 
-  // The route_id from the GTFS that this selector refers to.
-  // This field is used to identify a trip inside an existing static GTFS, not to dynamically create or insert new routes
-  // To assign routes dynamically, use the `trip_properties.route_id` field. 
+  // The route_id from the GTFS feed that this trip is associated with.
+  // When `schedule_relationship` is `NEW`, this may reference the `route_id` of a
+  // `Route` entity defined earlier in the same feed. 
   optional string route_id = 5;
 
   // The direction_id from the GTFS feed trips.txt file, indicating the
