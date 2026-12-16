@@ -1,5 +1,25 @@
 ### Revision History
 
+#### August 2026
+* Required `min_transfer_time` for timed transfers (transfer_type = 2). See [discussion](https://github.com/google/transit/pull/640).
+
+#### April 2026
+* Added safe duration fields to `trips.txt` to provide better flexible trip time estimates. See [discussion](https://github.com/google/transit/pull/598).
+
+#### February 2026
+* Required `from_stop_id` and `to_stop_id` when transfer_type = 0 or is empty (recommended transfer point). See [discussion](https://github.com/google/transit/pull/591).
+* Improved currency amount description. See [discussion](https://github.com/google/transit/pull/615).
+* Clarified that fare transfer rules are directional. See [discussion](https://github.com/google/transit/pull/602).
+* Added links to references of `fare_leg_rules.txt`. See [discussion](https://github.com/google/transit/pull/601).
+* Added missing spaces. See [discussion](https://github.com/google/transit/pull/587).
+
+#### October 2025
+* Added clarifications for `fare_transfer_rules.txt` and introduced a new `Local Time` field type. See [discussion](https://github.com/google/transit/pull/561).
+
+#### September 2025
+* Added `cemv_support` field in `agency.txt` and `routes.txt`. See [discussion](https://github.com/google/transit/pull/545).
+* Added `stop_access` field in `stops.txt`. See [discussion](https://github.com/google/transit/pull/515).
+
 #### June 2025
 * Added cars_allowed field to trips.txt. See [discussion](https://github.com/google/transit/pull/547).
 
