@@ -1,0 +1,88 @@
+name: Lint Markdown docs
+
+on:
+  pull_request:
+    branches: [ master ]
+    paths:
+      - '**/*.md'
+      - '.markdownlint-cli2.jsonc'
+      - 'lychee.toml'
+      - '.github/workflows/lint-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changed-files:
+    name: List changed Markdown files
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      files: ${{ steps.diff.outputs.files }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Diff against base branch
+        id: diff
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            files=$(git diff --name-only --diff-filter=ACMR "origin/${BASE_REF}...HEAD" -- '*.md')
+          else
+            files=$(git ls-files '*.md')
+          fi
+          echo "Markdown files to check:"
+          echo "${files:-<none>}"
+          {
+            echo "files<<EOF_FILES"
+            echo "$files"
+            echo "EOF_FILES"
+          } >> "$GITHUB_OUTPUT"
+
+  markdownlint:
+    name: Markdown structure
+    needs: changed-files
+    if: needs.changed-files.outputs.files != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
+        with:
+          globs: ${{ needs.changed-files.outputs.files }}
+
+  links:
+    name: Links and anchors
+    needs: changed-files
+    if: needs.changed-files.outputs.files != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build file list
+        id: list
+        env:
+          FILES: ${{ needs.changed-files.outputs.files }}
+        run: echo "args=$(echo "$FILES" | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --root-dir "${{ github.workspace }}" --no-progress ${{ steps.list.outputs.args }}
+          fail: true
+          jobSummary: true
