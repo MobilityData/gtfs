@@ -1,43 +1,74 @@
 ### Revision History
 
+#### August 2026
+
+* Adopted images in Service Alerts to the spec and removed the "experimental" tag. See [discussion](https://github.com/google/transit/pull/651).
+
+#### June 2026
+
+* Added two new fields into Service Alerts: communication_period and impact_period to better define active_period. See [discussion](https://github.com/google/transit/pull/546)
+* Added new SPECIAL_EVENT Cause to Cause list in Service Alerts. See [discussion](https://github.com/google/transit/pull/577)
+
+#### April 2026
+
+* Fixed typos in gtfs-realtime.proto. See [discussion](https://github.com/google/transit/pull/541).
+
+#### February 2026
+
+* Corrected trip_ids requirement and cardinality for selectedTrips. See [discussion](https://github.com/google/transit/pull/609).
+* Added missing spaces. See [discussion](https://github.com/google/transit/pull/587).
+
+#### May 2025
+
+* Deprecates schedule_relationship `ADDED` in favour of `NEW` and adds `REPLACEMENT`. See [discussion](https://github.com/google/transit/pull/504).
+* Further clarifications to trip modifications. See [discussion](https://github.com/google/transit/pull/542).
+
+#### December 2024
+
+* Added new string field that matches feed_info.feed_version from the GTFS Schedule feed that the realtime data is based on. See [discussion](https://github.com/google/transit/pull/434).
+
+#### October 2024
+
+* Clarification and small changes for Trip Modifications. See [discussion](https://github.com/google/transit/pull/497).
+
 #### March 2024
 
 * Adopted Trip-Modifications. See [discussion](https://github.com/google/transit/pull/403).
 
-### November 2022
+#### November 2022
 
 * Added support for DELETED trips. See [discussion](https://github.com/google/transit/pull/352).
 
-### July 2022
+#### July 2022
 
 * Add cause_detail and effect_detail. See [discussion](https://github.com/google/transit/pull/332)
 * Added ability to specify a wheelchair_accessible value in a TripUpdate.VehicleDescriptor. See [discussion](https://github.com/google/transit/pull/340).
 
-### September 2021
+#### September 2021
 
 * Feature/image in alerts. See [discussion](https://github.com/google/transit/pull/283).
 
-### August 2021
+#### August 2021
 
 * Add GTFS-NewShapes as experimental. See [discussion](https://github.com/google/transit/pull/272).
 
-### April 2021
+#### April 2021
 
 * Add departure_occupancy_status to TripUpdate. See [discussion](https://github.com/google/transit/pull/260).
 
-### February 2021
+#### February 2021
 
 * Clarification of GTFS Realtime occupancy descriptions. See [discussion](https://github.com/google/transit/pull/259).
 
-### September 2020 
+#### September 2020 
 
 * Support multi-car crowding. See [discussion](https://github.com/google/transit/pull/237).
 
-### April 2020
+#### April 2020
 
 * Support stop assignments. See [discussion](https://github.com/google/transit/pull/219).
 
-### July 2020
+#### July 2020
 
 * Support DUPLICATED trips. See [discussion](https://github.com/google/transit/pull/221).
 * Alert tts_header_text, tts_description_text no longer experimental. See [discussion](https://github.com/google/transit/pull/229).
