@@ -51,5 +51,5 @@ GTFS Realtime
 - [ ] I have read and understood the [GTFS Change process](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/change-process.md).
 - [ ] I have read and understood the [GTFS Guiding Principles](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/guiding-principles.md). 
 - [ ] I understand the [Role of Advocate and the Responsibilities](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/roles.md) attached to it. 
-- [ ] I have signed the [Contributor License Agreement (CLA)](https://cla.developers.google.com/about/google-individual).
+- [ ] I have signed the [Contributor License Agreement (CLA)](https://gist.github.com/mobilitydataio/5128a17f335eb84054cfd0b0b2e15cd7).
 - [ ] I have ensured that this proposal is not covered by an existing Pull Request.
