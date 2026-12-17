@@ -48,8 +48,8 @@ GTFS Realtime
 
 ## Checklist
 
-- [ ] I have read and understood the [GTFS Change process](https://github.com/google/transit/tree/master/gtfs/Governance/change-process.md).
-- [ ] I have read and understood the [GTFS Guiding Principles](https://github.com/google/transit/tree/master/gtfs/Governance/guiding-principles.md). 
-- [ ] I understand the [Role of Advocate and the Responsibilities](https://github.com/google/transit/tree/master/gtfs/Governance/roles.md) attached to it. 
+- [ ] I have read and understood the [GTFS Change process](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/change-process.md).
+- [ ] I have read and understood the [GTFS Guiding Principles](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/guiding-principles.md). 
+- [ ] I understand the [Role of Advocate and the Responsibilities](https://github.com/MobilityData/gtfs/blob/master/gtfs/Governance/roles.md) attached to it. 
 - [ ] I have signed the [Contributor License Agreement (CLA)](https://cla.developers.google.com/about/google-individual).
 - [ ] I have ensured that this proposal is not covered by an existing Pull Request.
