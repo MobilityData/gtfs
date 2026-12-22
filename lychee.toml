@@ -1,0 +1,27 @@
+# https://lychee.cli.rs/usage/config/
+
+# Check #anchors in Markdown links, both local and remote.
+include_fragments = "anchor-only"
+
+# Be gentle with external hosts.
+max_concurrency = 8
+max_retries = 3
+retry_wait_time = 5
+timeout = 30
+
+# Treat rate limiting as success rather than a broken link.
+accept = ["200..=299", "429"]
+
+exclude = [
+  # Sites that block automated requests.
+  '^https://(www\.)?linkedin\.com/',
+  '^https://(www\.)?twitter\.com/',
+  '^https://(www\.)?x\.com/',
+  # Pages rendered by JavaScript or behind sign-in; anchors and status cannot be checked.
+  '^https://groups\.google\.com/',
+  '^https://[a-z0-9-]+\.slack\.com/',
+  # Placeholders and examples.
+  '^https?://(localhost|127\.0\.0\.1|example\.(com|org))',
+]
+
+exclude_path = ["^archive/"]

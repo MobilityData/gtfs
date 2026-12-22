@@ -1,0 +1,44 @@
+{
+  // Rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+  // Focus: document structure and broken internal references.
+  // Pure formatting rules are off so existing spec text does not fail on day one.
+  "config": {
+    "default": true,
+
+    // Spec tables and prose use long lines.
+    "MD013": false,
+    // Spec uses inline HTML (anchors, <br>, <sup>, details blocks).
+    "MD033": false,
+    // Same heading text is allowed under different parents (e.g. "Example" per field).
+    "MD024": { "siblings_only": true },
+    // GitHub matches heading anchors case-insensitively.
+    "MD051": { "ignore_case": true },
+
+    // Formatting-only rules, disabled.
+    "MD004": false, // list marker style
+    "MD005": false, // list indent consistency
+    "MD007": false, // nested list indent
+    "MD009": false, // trailing spaces
+    "MD010": false, // hard tabs
+    "MD012": false, // multiple blank lines
+    "MD022": false, // blank lines around headings
+    "MD023": false, // heading not at line start
+    "MD026": false, // trailing punctuation in headings
+    "MD030": false, // spaces after list markers
+    "MD031": false, // blank lines around code fences
+    "MD032": false, // blank lines around lists
+    "MD034": false, // bare URLs
+    "MD036": false, // bold lines used as labels
+    "MD040": false, // fenced code language
+    "MD041": false, // first line must be H1 (templates, partial pages)
+    "MD045": false, // image alt text
+    "MD047": false, // trailing newline
+    "MD049": false, // emphasis style
+    "MD050": false, // strong style
+    "MD055": false, // table pipe style
+    "MD060": false  // table column alignment style
+  },
+  "ignores": [
+    "archive/**"
+  ]
+}
