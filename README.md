@@ -8,7 +8,7 @@ Follow the discussions on [Github](https://github.com/MobilityData/gtfs/issues) 
 
 For updates on GTFS datasets from around the world, join our Mobility Database mailing list by signing up for a free account on  [MobilityDatabase.org](https://mobilitydatabase.org/)
 
-GTFS relies on community contributions. If there are updates and news you want to share to a broader audience, message us at: [specifications@mobiltydata.org](mailto:specifications@mobiltydata.org)
+GTFS relies on community contributions. If there are updates and news you want to share to a broader audience, message us at: [specifications@mobilitydata.org](mailto:specifications@mobilitydata.org)
 
 ## Useful Resources
 ### Getting Started with GTFS
