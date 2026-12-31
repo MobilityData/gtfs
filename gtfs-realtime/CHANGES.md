@@ -118,4 +118,5 @@ message MyTripDescriptorExtension {
 |1009|Swiftly|[mike@goswift.ly](mailto:mike@goswift.ly)|[Group Discussion](https://groups.google.com/forum/#!msg/gtfs-realtime/mmnZV6L-2ls/wVWdknhLBwAJ)|
 |1010|IBI Group|[Ritesh Warade](mailto:transitrealtime@ibigroup.com)|[GitHub proposal for new timestamps in Service Alerts](https://github.com/MobilityData/gtfs/pull/134)|
 |1013|MITFAHR\|DE\|ZENTRALE (MFDZ)|[Holger Bruch](mailto:holger.bruch@mfdz.de)|[Group discussion](https://groups.google.com/g/gtfs-realtime/c/IxYh-beoNoo)|
+|1014|BusOne|[BusOne](mailto:info@busone.app)|[GTFS-RTE v1.0 specification](https://proxy.busone.app/gtfs-rte?lang=en) ([gtfs-rte.proto](https://proxy.busone.app/gtfs-rte/gtfs-rte.proto))|
 |9000-9999|RESERVED - INTERNAL USE ONLY|[GTFS Community](https://groups.google.com/forum/#!forum/gtfs-realtime)|[Group discussion](https://groups.google.com/g/gtfs-realtime/c/IxYh-beoNoo)|
